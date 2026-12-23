@@ -299,7 +299,7 @@ alias -l fs.connect {
     .notice %nick You already have a DCC chat window open.
     return
   }
-  if (%fs.busy. [ $+ [ %nick ] ]) {
+  if (%fs.busy. [ $+ [ %nick ] ] ) {
     .notice %nick A DCC chat request is already pending.
     return
   }
@@ -337,7 +337,7 @@ alias -l fs.connect {
     .notice %nick You already have an open FServe session.
     return
   }
-  if (%fs.busy. [ $+ [ %nick ] ]) {
+  if (%fs.busy. [ $+ [ %nick ] ] ) {
     .notice %nick Your FServe request is already being processed.
     return
   }

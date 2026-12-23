@@ -178,9 +178,9 @@ on *:dialog:mpnew:sclick:25: mp3previous
 on *:dialog:mpnew:sclick:34: { mp_mini | dialog -x mpnew }
 on *:dialog:mpnew:sclick:41: mp_settings
 on *:dialog:mpnew:scroll:4: {
-  if (!$inmp3) return
-  if (!$inmp3.length) return
-  .timerMPSeek -m 1 150 splay seek $int($calc(($did(mpnew,4).sel / 1000) * $inmp3.length))
+  if (!$insong) return
+  if (!$insong.length) return
+  .timerMPSeek -m 1 150 splay seek $int($calc(($did(mpnew,4).sel / 1000) * $insong.length))
 }
 
 ; ----------------------------- Mini events ----------------------------
@@ -338,12 +338,12 @@ alias mp_stop {
 
 alias mp3update {
   if (%mp.play != on) { .timerMPUpdate off | return }
-  if (!$inmp3) {
+  if (!$insong) {
     ; SPLAY may report a brief gap while changing tracks; do not reset the display here.
     return
   }
-  var %len = $inmp3.length
-  var %pos = $inmp3.pos
+  var %len = $insong.length
+  var %pos = $insong.pos
   if (%len !isnum 1-) return
   if (%pos !isnum 0-) %pos = 0
   var %pct = $int($calc((%pos / %len) * 1000))
@@ -361,7 +361,7 @@ alias mp3update {
 }
 
 alias mp_update_display {
-  if ($inmp3) mp3update
+  if ($insong) mp3update
 }
 
 alias mp3next {

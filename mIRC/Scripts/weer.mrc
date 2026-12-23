@@ -2,7 +2,7 @@
 ; Help: !weather <set> <location/zipcode> - If you specify <set>, set default location. Otherwise, displays the weather on location.
 ; Get your own API key: https://www.weatherapi.com/signup.aspx
 
-; Aangepast naar Nederlandse teksten. 
+; Aangepast naar Nederlandse teksten.
 ; Copyright Cjefke 2026 - Https://IRCPlus.nl - irc.IRCPlus.nl
 
 menu menubar,status,channel,query {
@@ -44,7 +44,7 @@ menu menubar,status,channel,query {
     echo 3 -ag * Weather Channels are now reset
   }
   .-
-  .API Key $chr(9) $iif(%api_key,$v1,NA) { 
+  .API Key $chr(9) $iif(%api_key,$v1,NA) {
     set %api_key $input(Weather API Key?,5)
     echo 3 -ag * Weather API is now: $qt(%api_key)
   }
@@ -67,7 +67,7 @@ on *:exit:{ saveit }
 ;==================================================
 
 alias -l loadit { if (!$hget(weather)) { hmake weather 100 | if ($isfile($qt($mircdirweather.dat))) { hload weather $qt($mircdirweather.dat) } } }
-alias -l saveit { if ($hget(weather)) { hsave -o weather $qt($mircdirweather.dat) } }
+alias -l saveit { if ($hget(weather)) { hsave weather $qt($mircdirweather.dat) } }
 
 ;==================================================
 

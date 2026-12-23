@@ -73,12 +73,12 @@ alias -l moover return moo script v3.17
 ;usage: /moo <moof (see below)>
 alias moo {
   if (!$1) { $iif($chan,msg $chan,say) $moor | return }
-  if ($1 == echo) { 
-    if ($moof($2)) { var %moo.var $ifmatch | echo -a moo: %moo.var }
+  if ($1 == echo) {
+    if ($moof($2)) { var %moo.var $v1 | echo -a moo: %moo.var }
     else { echo -a $moor }
     return
   }
-  if ($moof($1)) { var %moo.var $ifmatch | $iif($active == Status Window,echo -gta,$iif($chan,msg $chan,say)) moo: %moo.var }
+  if ($moof($1)) { var %moo.var $v1 | $iif($active == Status Window,echo -gta,$iif($chan,msg $chan,say)) moo: %moo.var }
 }
 
 ;added because of TBF 16/10/07
@@ -99,8 +99,8 @@ alias -l moof {
   if ($1 == res) { return $moos($1) $mooi($1) $mooi(resbit) $mooi(resrate) }
   if ($1 == ram) { var %moo.rammax = $mooi(rammax) | var %moo.ramuse = $mooi(ramuse) | return $moos($1) $+($round($calc(%moo.rammax - %moo.ramuse),0),/,%moo.rammax,MB) $+($chr(40),$round($calc((%moo.rammax - %moo.ramuse) / %moo.rammax * 100),2),%,$chr(41)) $moorambar($round($calc((%moo.rammax - %moo.ramuse) / %moo.rammax * 100),2)) }
   if ($1 == hdd) { return $moos($1) $mooi(hdd) }
-  if ($1 == net) { return $moos($1) $iif($mooi(netname),$ifmatch $iif($mooi(netspeed), - $ifmatch, ) $mooi(netin) In $mooi(netout) Out, ) }
-  elseif ($mooi($1)) { return $moos($1) $ifmatch }
+  if ($1 == net) { return $moos($1) $iif($mooi(netname),$v1 $iif($mooi(netspeed), - $v1, ) $mooi(netin) In $mooi(netout) Out, ) }
+  elseif ($mooi($1)) { return $moos($1) $v1 }
 }
 
 ;moo info - below are the useful or interesting wmi functions to use with the script
@@ -109,12 +109,12 @@ alias mooi {
   if ($1 == ostitle) { return $wmiget(Win32_OperatingSystem).Caption }
   if ($1 == ossp) { return $wmiget(Win32_OperatingSystem).CSDVersion }
   if ($1 == osver) { return $wmiget(Win32_OperatingSystem).Version }
-  if ($1 == osinstall) { var %time = $ctime($iif($wmiget(Win32_OperatingSystem).InstallDate,$+($mid($ifmatch,7,2),/,$mid($ifmatch,5,2),/,$mid($ifmatch,1,4)) $+($mid($ifmatch,9,2),:,$mid($ifmatch,11,2),:,$mid($ifmatch,13,2)))) | return $asctime(%time) $brak($duration($calc($ctime - %time)) ago) }
+  if ($1 == osinstall) { var %time = $ctime($iif($wmiget(Win32_OperatingSystem).InstallDate,$+($mid($v1,7,2),/,$mid($v1,5,2),/,$mid($v1,1,4)) $+($mid($v1,9,2),:,$mid($v1,11,2),:,$mid($v1,13,2)))) | return $asctime(%time) $brak($duration($calc($ctime - %time)) ago) }
   if ($1 == osarc) { return $wmiget(Win32_OperatingSystem).OSArchitecture }
   if ($1 == up) { return $uptime(system,3) }
   if ($1 == cpuname) { return $wmiget(Win32_Processor).Name }
   if ($1 == cpuspeed) { return $+($wmiget(Win32_Processor).CurrentClockSpeed,MHz) }
-  if ($1 == cpuload) { return $iif($wmiget(Win32_Processor).LoadPercentage,$brak($+($ifmatch,% Load)),) }
+  if ($1 == cpuload) { return $iif($wmiget(Win32_Processor).LoadPercentage,$brak($+($v1,% Load)),) }
   if ($1 == cputotal) { return $wmiget(Win32_ComputerSystem).NumberOfProcessors }
   if ($1 == cpuarch) { return $mooarch($wmiget(Win32_Processor).Architecture) }
   if ($1 == gfxmake) { return $wmiget(Win32_VideoController).AdapterCompatibility }
@@ -176,8 +176,8 @@ alias -l brak return $+($chr(40),$1-,$chr(41))
 ;uptime script - this is the short uptime script created to return your current update and retain your best uptime
 on *:connect: up x
 alias up { ;uptime v0.4
-  $iif($timer(up) == $null,.timerup 0 60 up x) 
-  if (($uptime(system,3) >= %up) || (%up == $null)) set %up $uptime(system,3) 
+  $iif($timer(up) == $null,.timerup 0 60 up x)
+  if (($uptime(system,3) >= %up) || (%up == $null)) set %up $uptime(system,3)
   $iif($1 == x,halt,$iif($chan,msg $chan,$iif($active == Status Window,echo,say)) $+(Windows,$OS) Uptime: $uptime(system,1) Best: $duration(%up))
 }
 
@@ -204,7 +204,7 @@ alias -l repeatcheck { ;v0.12 by HM2K - will disable the appropriate group if it
   var %rep.lim = 3
   var %rep.t.lim = 25
   var %rep.t.expr = 10
-  if (%rep.lockusr- [ $+ [ $nick ] ]) { echo $ifmatch | haltdef }
+  if (%rep.lockusr- [ $+ [ $nick ] ] ) { echo $v1 | haltdef }
   inc $+(-u,%rep.t.lim,$chr(32),%,rep-,$nick,.,$len($strip($1-)),.,$hash($strip($1-),32)) 1
   if (%rep- [ $+ [ $nick ] $+ . $+ [ $len($strip($1-)) ] $+ . $+ [ $hash($strip($1-),32) ] ] == %rep.lim) {
     ;ignore -u60 $address($nick,5)
@@ -215,7 +215,7 @@ alias -l repeatcheck { ;v0.12 by HM2K - will disable the appropriate group if it
 
 ;onload and onunload checks - making sure everything is as it should be
 on *:load: { up x | if ($version < 6.16) { echo -a moo: you need mIRC v6.16 or greater to run this script, get the latest version from www.mirc.com/get.html | unload -rs $script | halt } }
-on *:unload: { .timerup off | $iif($input(Do you want to remove the best uptime data,y,unset %up),unset %up,) | .echo $colour(info2) -gat $moover was unloaded, to reload type: /load -rs $script }
+on *:unload: { .timerup off | $iif($input(Do you want to remove the best uptime data,y,unset %up),unset %up,) | .echo $color(info2) -gat $moover was unloaded, to reload type: /load -rs $script }
 
 ;the menus - only simple at the moment, however this script is designed to utilise the /moo and !moo triggers
 menu channel,query {
@@ -247,6 +247,6 @@ menu channel,query {
   .unload $remove($script,$scriptdir)
   ..are you sure?
   ...yes: { .unload -rs $script }
-  ...no: { .echo $colour(info2) -gat $remove($script,$scriptdir) was NOT unloaded. }
+  ...no: { .echo $color(info2) -gat $remove($script,$scriptdir) was NOT unloaded. }
 }
 ;EOF
