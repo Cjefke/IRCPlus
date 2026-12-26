@@ -1,6 +1,6 @@
 ;=============================================================
 ; moo script v5.1 (stable neofetch IRC edition)
-; Modifyed by Cjefke 2026 Updated 
+; Modifyed by Cjefke 2026 Updated
 ; Https://IRCPlus.nl - irc.IRCPlus.nl
 ;=============================================================
 
@@ -9,7 +9,7 @@ alias -l moo.banchans return #windows #linux #help #helpdesk
 ;-------------------------------------------------------------
 ; MAIN COMMAND
 ;-------------------------------------------------------------
-on *:text:!moo:#:set %moochan $chan | /moo 
+on *:text:!moo:#:set %moochan $chan | /moo
 alias moo {
   if (!$1) {
     var %out = $moor
@@ -35,9 +35,9 @@ alias moo {
   }
 
   if ($moof($1)) {
-    var %out = $ifmatch
+    var %out = $v1
     if ($active == Status Window) echo -gta System: %out
-    else { 
+    else {
       msg %moochan System: %out
     }
   }
